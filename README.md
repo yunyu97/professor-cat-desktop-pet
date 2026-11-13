@@ -18,8 +18,14 @@ See **Releases** for ready-to-run builds:
 
 - **Windows:** unzip `ProfessorCatLife-windows.zip` or `ProfessorCatStudy-windows.zip` and run the `.exe` inside
   (keep the `_internal` folder next to it).
-- **macOS:** `ProfessorCat*-mac-apple-silicon.zip` (M1–M4) or `...-mac-intel.zip`. Unzip, then
-  right-click the app → **Open** the first time (the apps are not signed by Apple).
+- **macOS:** `ProfessorCat*-mac-apple-silicon.zip` (M1–M4) or `...-mac-intel.zip`. Unzip and open the app.
+  The apps are not signed or notarized by Apple yet, so the first time macOS says it *"can't be opened
+  because Apple cannot check it for malicious software"*. To allow it (once per app):
+  1. Click **OK** on that message.
+  2. Open **System Settings → Privacy & Security** and scroll down.
+  3. Next to *"ProfessorCat… was blocked"*, click **Open Anyway** and confirm.
+
+  Or, in Terminal: `xattr -dr com.apple.quarantine /path/to/ProfessorCatLife.app`
 
 ## What the cat does
 

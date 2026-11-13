@@ -33,4 +33,5 @@ echo
 echo "Done:"
 ls -d dist/*.app
 echo
-echo "First launch: right-click the app > Open (the apps are not signed by Apple)."
+echo "First launch: the apps are not notarized by Apple. If macOS blocks one, open"
+echo "System Settings > Privacy & Security and click Open Anyway next to its name."
