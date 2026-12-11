@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Professor Cat (Life)
+Comment=A watercolor desktop cat with a Pomodoro timer and a default playlist
+Exec=professor-cat-life
+Icon=professor-cat-life
+Categories=Education;Utility;
+Terminal=false
+StartupWMClass=ProfessorCatLife

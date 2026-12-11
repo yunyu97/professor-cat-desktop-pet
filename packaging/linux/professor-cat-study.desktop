@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Professor Cat (Study)
+Comment=A watercolor desktop cat with a Pomodoro timer and your own YouTube study playlist
+Exec=professor-cat-study
+Icon=professor-cat-study
+Categories=Education;Utility;
+Terminal=false
+StartupWMClass=ProfessorCatStudy

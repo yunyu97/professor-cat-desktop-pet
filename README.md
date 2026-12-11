@@ -26,6 +26,11 @@ See **Releases** for ready-to-run builds:
   3. Next to *"ProfessorCat… was blocked"*, click **Open Anyway** and confirm.
 
   Or, in Terminal: `xattr -dr com.apple.quarantine /path/to/ProfessorCatLife.app`
+- **Linux (x86-64):** `ProfessorCatLife-linux-x86_64.AppImage` or `ProfessorCatStudy-linux-x86_64.AppImage`,
+  single files that run without installing (Ubuntu 22.04, Debian 12, Fedora 36 or newer):
+  `chmod +x ProfessorCat*-linux-x86_64.AppImage`, then run it. Add `--install` to put it in your app menu
+  (`--uninstall` removes it). On Wayland desktops it runs through XWayland so the cat can stay on top and
+  walk around. If it says FUSE is missing, install `libfuse2` (`libfuse2t64` on Ubuntu 24.04+, `fuse-libs` on Fedora).
 
 ## What the cat does
 
@@ -53,5 +58,6 @@ python ProfessorCatLife.py      # or: python ProfessorCatStudy.py
   → `dist/ProfessorCatLife/ProfessorCatLife.exe`, `dist/ProfessorCatStudy/ProfessorCatStudy.exe`
 - **macOS (on a Mac):** `bash build_mac.sh` → `dist/ProfessorCatLife.app`, `dist/ProfessorCatStudy.app`
 - **macOS without a Mac:** Actions tab → **Build macOS apps** → **Run workflow**, then download the zips.
+- **Linux:** Actions tab → **Build Linux AppImage** → **Run workflow** (give a release tag to attach the AppImages to it).
 
 `prepare_life_sprites.py` regenerates `cat_sprites_life/` from `cat_sprites_real/` and the Gemini sprite sheet.
