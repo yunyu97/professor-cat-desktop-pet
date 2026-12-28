@@ -91,7 +91,7 @@ jobs:
         with: {name: release-linux, path: out/*}
 
   mac:
-    runs-on: macos-15
+    runs-on: macos-15-intel      # the app is built for both kinds of Mac; these machines are easier to get
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
