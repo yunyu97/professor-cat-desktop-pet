@@ -3,7 +3,7 @@
 (function () {
   if (window.__petSet || location.hostname === 'petplayer.example') return;
   var isTop = window === window.top;
-  var st = {want: true, vol: 60, muted: false}, seen = [], handlers = {}, noMedia = 0, tries = 0, frames = {};
+  var st = {want: true, vol: 60, muted: false}, seen = [], handlers = {}, noMedia = 0, tries = 0, clock = 0, frames = {};
   var hold = false, orders = isTop;     // an embedded frame does nothing until the page around it passes on the pet's orders
   var post = function (s) {
     try { if (window.chrome && chrome.webview) chrome.webview.postMessage(s);
@@ -81,7 +81,10 @@
       all.sort(function (a, b) { return b.offsetWidth * b.offsetHeight - a.offsetWidth * a.offsetHeight; });
       if (all.length) all[(tries++ >> 1) % Math.min(2, all.length)].click();
     }
-    if (m || isTop) tell({s: m ? 1 : 0, playing: !!m && !m.paused && !m.ended && m.readyState > 2, t: m ? m.currentTime : 0, title: title()});
+    // really running: not just asked to play, but with data to play or a clock that moves
+    var running = !!m && !m.paused && !m.ended && (m.readyState > 2 || m.currentTime !== clock);
+    clock = m ? m.currentTime : 0;
+    if (m || isTop) tell({s: m ? 1 : 0, playing: running, t: m ? m.currentTime : 0, title: title()});
   }
   function skip(dir) {
     var h = handlers[dir > 0 ? 'nexttrack' : 'previoustrack'], m = pick();
