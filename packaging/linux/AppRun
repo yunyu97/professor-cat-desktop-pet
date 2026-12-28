@@ -1,0 +1,25 @@
+#!/bin/sh
+# AppImage entry point:  <name>.AppImage [--install | --uninstall]
+HERE="$(dirname "$(readlink -f "$0")")"
+ENTRY="$(ls "$HERE"/*.desktop)"
+ID="$(basename "$ENTRY" .desktop)"
+NAME="$(sed -n 's/^Name=//p' "$ENTRY")"
+DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
+DESKTOP="$DATA/applications/$ID.desktop"
+ICON="$DATA/icons/hicolor/256x256/apps/$ID.png"
+case "$1" in
+  --install)
+    if [ -z "$APPIMAGE" ]; then echo "Run --install from the AppImage file." >&2; exit 1; fi
+    mkdir -p "$(dirname "$DESKTOP")" "$(dirname "$ICON")"
+    cp "$HERE/$ID.png" "$ICON"
+    sed "s|^Exec=.*|Exec=\"$APPIMAGE\"|" "$ENTRY" > "$DESKTOP"
+    chmod +x "$DESKTOP"
+    command -v update-desktop-database >/dev/null && update-desktop-database "$DATA/applications" >/dev/null 2>&1
+    echo "$NAME is now in your app menu. Keep the AppImage where it is: $APPIMAGE"
+    exit 0 ;;
+  --uninstall)
+    rm -f "$DESKTOP" "$ICON"
+    echo "Removed the menu entry. Delete the AppImage file to remove the app itself."
+    exit 0 ;;
+esac
+exec "$HERE/usr/bin/$(ls "$HERE/usr/bin")" "$@"

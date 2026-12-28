@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>YouTube</title><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}</style></head>
+<body><div id="p"></div>
+<script>
+var player = null, ready = false, err = '', LIST = '@LIST@', VIDEO = '@VIDEO@', st = {want: true, vol: 60, muted: false};
+function post(s) { try { if (window.chrome && chrome.webview) chrome.webview.postMessage(s);
+                         else window.webkit.messageHandlers.pet.postMessage(s); } catch (e) {} }
+function onYouTubeIframeAPIReady() {
+  var pv = {autoplay: 0, playsinline: 1, rel: 0, loop: 1};
+  if (LIST) { pv.list = LIST; pv.listType = 'playlist'; } else pv.playlist = VIDEO;   /* lets a single video loop */
+  var o = {width: '100%', height: '100%', playerVars: pv, events: {
+    onReady: function () { ready = true; apply(); },
+    onStateChange: function (e) {
+      if (!document.hasFocus()) return;     /* paused or started by hand in the window */
+      if (e.data === 2 && st.want) { st.want = false; post('U\twant\t0'); }
+      if (e.data === 1 && !st.want) { st.want = true; post('U\twant\t1'); }
+    },
+    onError: function (e) { err = 'error ' + e.data; if (player.nextVideo) player.nextVideo(); }}};
+  if (VIDEO) o.videoId = VIDEO;
+  player = new YT.Player('p', o);
+}
+function apply() {
+  if (!ready) return;
+  player.setVolume(st.vol); st.muted ? player.mute() : player.unMute();
+  var s = player.getPlayerState();
+  if (st.want && s !== 1 && s !== 3) player.playVideo();
+  if (!st.want && (s === 1 || s === 3)) player.pauseVideo();
+}
+window.__petSet = function (want, vol, muted) { st = {want: want, vol: vol, muted: muted}; apply(); };
+window.__petSkip = function (d) {
+  if (!ready) return;
+  if (d > 0) player.nextVideo();
+  else if (player.getCurrentTime() > 4) player.seekTo(0, true); else player.previousVideo();
+};
+setInterval(function () {
+  if (!ready) { post(['S', 0, 0, st.vol, st.muted ? 1 : 0, 0, 0, st.want ? 1 : 0, 0, '', err].join('\t')); return; }
+  var d = player.getVideoData() || {}, s = player.getPlayerState();
+  if (st.want && (s === 5 || s === -1)) player.playVideo();
+  if (s === 1) err = '';
+  post(['S', 1, s, st.vol, st.muted ? 1 : 0, player.getPlaylistIndex() + 1, (player.getPlaylist() || []).length, st.want ? 1 : 0,
+        (player.getCurrentTime() || 0).toFixed(1), (d.title || '').replace(/[\t\r\n]+/g, ' '), err].join('\t'));
+}, 1000);
+</script>
+<script src="https://www.youtube.com/iframe_api" onerror="err='no connection'"></script>
+</body></html>
