@@ -675,7 +675,7 @@ static void step(double real) {
     if ((geo_clock += real) > 2) {          /* the taskbar or the screen may have changed */
         geo_clock = 0;
         Rect a = pk_workarea();
-        double fl = a.y + a.h - H + 8;
+        double fl = a.y + a.h - H + 2;
         if (fabs(fl - cat.floor_y) > 0.5 || fabs(a.x - 20 - cat.min_x) > 0.5 || fabs(a.x + a.w - W + 20 - cat.max_x) > 1.5) {
             bool on_floor = cat.y >= cat.floor_y - 1;
             cat.min_x = a.x - 20; cat.max_x = a.x + a.w - W + 20; cat.floor_y = fl;
@@ -956,7 +956,7 @@ int main(int argc, char **argv) {
     Rect a = pk_workarea();
     cat.min_x = a.x - 20;
     cat.max_x = a.x + a.w - W + 20;
-    cat.floor_y = a.y + a.h - H + 8;
+    cat.floor_y = a.y + a.h - H + 2;
     cat.x = cat.target_x = cat.max_x - 120;
     cat.y = cat.floor_y;
     bed_win = pk_win_new(TITLE, BED_W, BED_H, true, bed_paint, NULL);
