@@ -1,8 +1,10 @@
 /* macOS: borderless panels, menus, preferences, and WebKit (part of macOS) for music. */
 #import <Cocoa/Cocoa.h>
+#import <QuartzCore/QuartzCore.h>
 #import <WebKit/WebKit.h>
 #include <math.h>
 #include <mach/mach_time.h>
+#define Rect PetRect        /* the Mac headers have a Rect of their own */
 #include "pk.h"
 
 static NSString *str(const char *s) { NSString *n = [NSString stringWithUTF8String:s]; return n ? n : @""; }

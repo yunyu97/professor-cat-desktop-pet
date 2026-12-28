@@ -44,7 +44,7 @@ def build(name, main, defines=(), rc=None, embeds=()):
     elif MAC:
         arch = os.environ.get("PET_ARCH", "arm64 x86_64").split()
         flags += ["-mmacosx-version-min=11.0"] + [x for a in arch for x in ("-arch", a)]
-        libs = flags[-1 - 2 * len(arch):] + ["-framework", "Cocoa", "-framework", "WebKit", "-Wl,-dead_strip"]
+        libs = flags[-1 - 2 * len(arch):] + ["-framework", "Cocoa", "-framework", "QuartzCore", "-framework", "WebKit", "-Wl,-dead_strip"]
         plat = "pk_mac.m"
     else:
         flags += subprocess.check_output(["pkg-config", "--cflags", "gtk+-3.0"], text=True).split()
